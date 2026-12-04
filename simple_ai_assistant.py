@@ -10,20 +10,31 @@ client = OpenAI(
      api_key=os.getenv("API_KEY")
 )
 
+messages=[]
+
 while True:
      user_input=input("\nYou:")
 
      if user_input.lower() in ["exit", "quit", "bye", "goodbye"]:
        break
+ 
+     messages.append(
+         {
+              "role": "user",
+              "content": "user_input"
+         }
+     )
 
      response=client.chat.completions.create(
           model=os.getenv("MODEL"),
-          messages=[
-               {
-                    "role": "user",
-                    "content" : user_input
-               }
-          ]
+          messages=messages
+     )
+
+     messages.append(
+         {
+              "role": "assistant",
+              "content": response.choices[0].message.content
+         }
      )
 
      print("Assistant:" + response.choices[0].message.content)
@@ -31,3 +42,11 @@ while True:
 
 #chat=>two or more speakers,LLM needs to know who said what,"role" helps to identify the speaker
 #role => user means the human,assistant means the models own replies,system means hidden instructions that set the AI models behaviour
+
+#LLMs are stateless , LLMs have no memory,every API call is brand new for it
+#they will forgot before response
+#AI models cannot read unlimited text at once.Every model has a maximum size of text it can look at in one call.limit is called as Context Window.measured in tokens
+#key techniques to handle this problem 
+#1)sliding window,2)summarization,3)compact,4)RAG
+
+
