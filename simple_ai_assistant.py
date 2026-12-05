@@ -12,6 +12,13 @@ client = OpenAI(
 
 messages=[]
 
+messages.append(
+    {
+         "role":"system",
+         "content":"Act like a very humble agent and respond always under 20 words"
+    }
+)
+
 while True:
      user_input=input("\nYou:")
 
@@ -21,7 +28,7 @@ while True:
      messages.append(
          {
               "role": "user",
-              "content": "user_input"
+              "content": user_input
          }
      )
 
@@ -50,3 +57,5 @@ while True:
 #1)sliding window,2)summarization,3)compact,4)RAG
 
 
+#role="system"  => means instruction that tells the LLMs how to behave,what persona to adapt,what rule/boundaries/constraints to follow
+#Prompt injection is a technique where someone tries to manipulate an LLM into ignoring its original instructions and following different instructions instead.
