@@ -14,6 +14,8 @@ client = OpenAI(
 
 messages=[]
 
+MAX_STEPS= 5
+
 messages.append(
     {
          "role":"system",
@@ -21,7 +23,7 @@ messages.append(
     }
 )
 
-while True:
+for step in range(MAX_STEPS):
      user_input=input("\nYou:")
 
      if user_input.lower() in ["exit", "quit", "bye", "goodbye"]:
@@ -34,24 +36,33 @@ while True:
          }
      )
 
-     response=client.chat.completions.create(
-          model=os.getenv("MODEL"),
-          messages=messages,
-          tools=TOOLS
-     )
+       #chained tool calling
+     while True:
 
-     msg=response.choices[0].message
+          response=client.chat.completions.create(
+                    model=os.getenv("MODEL"),
+                    messages=messages,
+                    tools=TOOLS
+               )
+          
+          msg=response.choices[0].message
 
-     if msg.tool_calls:
+          if not msg.tool_calls:
+              break
+
           messages.append(msg)
 
           for tool_call in msg.tool_calls:
              func_name=tool_call.function.name
-             func_args=json.loads(tool_call.function.arguments)
+             func_args={}
 
-             fn= FUNCTION_NAME_TO_FUNCTION_MAP[func_name]
-             result = fn(**func_args)
-
+             try:
+               func_args=json.loads(tool_call.function.arguments or "{}")
+               fn= FUNCTION_NAME_TO_FUNCTION_MAP[func_name]
+               result = fn(**func_args)
+             except Exception as e:
+                 rresult=f"Error while running {func_name} : {e}"
+           
              messages.append(
                  {
                      "role" : "tool",
@@ -59,15 +70,16 @@ while True:
                      "content" : str(result),
                  }
              )
-
-
-          #2nd call to API
-          response=client.chat.completions.create(
-               model=os.getenv("MODEL"),
-               messages=messages
-          )
-
-          msg = response.choices[0].message
+     else:
+         #we ran out of steps : the model never gave the final answer
+          fallback="sorry,I could not finish this within the step limit"
+          messsages.append(
+             {
+                  "role" : "assistant",
+                  "content" : fallback
+             }
+         )
+          print("Assistant:"+ fallback)
 
      messages.append(
        {
@@ -97,3 +109,6 @@ while True:
 #our code then runs the function and gives the result back to model.LLM does not run a function but it says which to run.
 #two  API calls for one user query,1st one is request to tool call and 2nd one is to get final response.
 #model itself decides if tool call is needed and which tool is needed.
+
+#if tool call fails? put the tool call inside a try catch block.if error comes send that error to model as the tool result.
+#Model can explain the problem politely to user
