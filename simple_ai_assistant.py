@@ -1,6 +1,7 @@
 #standard library imports
 import os
 import json
+from types import SimpleNamespace
 
 #third-party imports
 from openai import OpenAI
@@ -27,21 +28,100 @@ messages.append(
     {
          "role":"system",
          "content" : (
-                  "You are a helpful, humble assistant"
-                  "Answer general questions {programming,science,advice} from your own knowledge"
-                  "Use a tool only when the user asks for the current time,the weather, or their city"
-                  "Keep answers under 100 words"
+                  "You are a helpful, humble assistant. "
+                  "Answer general questions {programming,science,advice} from your own knowledge. "
+                  "Use a tool only when the user asks for the current time,the weather, or their city. "
+                  "Keep answers under 100 words. "
          ),
     }
 )
 
-for step in range(MAX_STEPS):
-     user_input=input("\nYou:")
+def stream_chat(history):
+    stream=client.chat.completions.create(
+     model=os.getenv("MODEL"),
+     messages=history,
+     tools=TOOLS,
+     stream=True,
+       )
 
-     if user_input.lower() in ["exit", "quit", "bye", "goodbye"]:
+    full_response=""
+    calls= {}
+    label_printed =False
+
+
+    try:
+        for chunk in stream:
+            if not chunk.choices:
+                continue
+
+            delta = chunk.choices[0].delta
+
+            #content streaming
+            if delta.content:
+                if not label_printed:
+                    print("Assistant:  ",end="", flush=True)
+                    label_printed= True
+
+                print(delta.content, end="", flush=True)
+                full_response += delta.content
+
+            #tool calls : 
+            for tc in (delta.tool_calls or []):
+                obj = calls.setdefault(
+                                tc.index,
+                                SimpleNamespace(id=None, function=SimpleNamespace(name="", arguments="")),
+                            )
+                
+                if tc.id:
+                    obj.id = tc.id
+                if tc.function and tc.function.name:
+                    obj.function.name += tc.function.name
+                if tc.function and tc.function.arguments:
+                    obj.function.arguments += tc.function.arguments
+
+    except KeyboardInterrupt:
+        print("\n{stopped by you}")
+        calls= {}
+
+
+    if label_printed:
+        print() #move to the next line after the assistant's response
+
+    calls_list = []
+
+    for key in sorted(calls):
+        calls_list.append(calls[key])
+
+    return full_response, calls_list   
+
+def build_tool_calls_payload(tool_calls):
+    """"
+       converts our colleted tool calls into the dict format
+       that the API expects inside assistant format
+    """
+    payload =[]
+
+    for tool_call in tool_calls:
+        tool_call_dict={
+             "id" : tool_call.id,
+            "type" : "function",
+            "function" : {
+                 "name" : tool_call.function.name,
+                 "arguments" : tool_call.function.arguments,
+            },
+        }
+
+        payload.append(tool_call_dict)
+
+    return payload
+
+while True:
+    user_input=input("\nYou:")
+
+    if user_input.lower() in ["exit", "quit", "bye", "goodbye"]:
        break
  
-     messages.append(
+    messages.append(
          {
               "role": "user",
               "content": user_input
@@ -49,24 +129,26 @@ for step in range(MAX_STEPS):
      )
 
        #chained tool calling
-     while True:
+    for step in range(MAX_STEPS):
 
-          response=client.chat.completions.create(
-                    model=os.getenv("MODEL"),
-                    messages=messages,
-                    tools=TOOLS
-               )
+          full_response, tool_calls = stream_chat(messages)
           
-          msg=response.choices[0].message
+          #msg=response.choices[0].message
 
-          if not msg.tool_calls:
+          if not tool_calls:
               break
 
-          log(f"Step {step+1}: model requested {len(msg.tool_calls)} tool_calls")
+          log(f"Step {step+1}: model requested {len(tool_calls)} tool_calls")
  
-          messages.append(msg)
+          messages.append(
+              {
+                  "role" : "assistant",
+                  "content" : full_response,
+                  "tool_calls" : build_tool_calls_payload(tool_calls)
+              }
+          )
 
-          for tool_call in msg.tool_calls:
+          for tool_call in tool_calls:
              result = run_tool(tool_call)   
            
              messages.append(
@@ -76,25 +158,16 @@ for step in range(MAX_STEPS):
                      "content" : str(result),
                  }
              )
-     else:
+    else:
          #we ran out of steps : the model never gave the final answer
           fallback="sorry,I could not finish this within the step limit"
-          messsages.append(
+          messages.append(
              {
                   "role" : "assistant",
                   "content" : fallback
              }
          )
           print("Assistant:"+ fallback)
-
-     messages.append(
-       {
-             "role" : "assistant",
-             "content" : msg.content
-       }
-     )
-
-     print("Assistant:" + msg.content or "")     
 
 
 
@@ -123,3 +196,10 @@ for step in range(MAX_STEPS):
 #Add a debug mode to your agent
 #when debug=true => print debug logs , debug=false => run normally
 
+#our AI agent => waits for complete response,then print.
+#chatgpt => word by word (called streaming)
+#data streaming is the continuous flow of data.
+#stream does not make the model faster.Total time is still the same.What improves is the time to see the first word.
+#TTFT(Time to first token) is the duration between sending a prompt to a LLM and receiving the first piece of output.
+#some chunks have no content.They have otehr information =>delta.content is none
+#qwen3:4b => thinking model ->it streams its thoughts too and they also come in chunks and their delta.content is none.
