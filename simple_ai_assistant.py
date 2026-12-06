@@ -1,8 +1,15 @@
+#standard library imports
+import os
+import json
+
+#third-party imports
 from openai import OpenAI
 from dotenv import load_dotenv
-import os
-from tools import TOOLS,FUNCTION_NAME_TO_FUNCTION_MAP
-import json
+
+#local modeules
+from tools import TOOLS,run_tool
+from utilities.utilities import log 
+
 
 
 load_dotenv() #by default looks for a .env file
@@ -19,7 +26,12 @@ MAX_STEPS= 5
 messages.append(
     {
          "role":"system",
-         "content":"Act like a very humble agent and respond always under 20 words"
+         "content" : (
+                  "You are a helpful, humble assistant"
+                  "Answer general questions {programming,science,advice} from your own knowledge"
+                  "Use a tool only when the user asks for the current time,the weather, or their city"
+                  "Keep answers under 100 words"
+         ),
     }
 )
 
@@ -50,18 +62,12 @@ for step in range(MAX_STEPS):
           if not msg.tool_calls:
               break
 
+          log(f"Step {step+1}: model requested {len(msg.tool_calls)} tool_calls")
+ 
           messages.append(msg)
 
           for tool_call in msg.tool_calls:
-             func_name=tool_call.function.name
-             func_args={}
-
-             try:
-               func_args=json.loads(tool_call.function.arguments or "{}")
-               fn= FUNCTION_NAME_TO_FUNCTION_MAP[func_name]
-               result = fn(**func_args)
-             except Exception as e:
-                 rresult=f"Error while running {func_name} : {e}"
+             result = run_tool(tool_call)   
            
              messages.append(
                  {
@@ -88,7 +94,7 @@ for step in range(MAX_STEPS):
        }
      )
 
-     print("Assistant:" + msg.content)     
+     print("Assistant:" + msg.content or "")     
 
 
 
@@ -112,3 +118,8 @@ for step in range(MAX_STEPS):
 
 #if tool call fails? put the tool call inside a try catch block.if error comes send that error to model as the tool result.
 #Model can explain the problem politely to user
+
+#whenever i want to debug my code it should be doable with minimal changes
+#Add a debug mode to your agent
+#when debug=true => print debug logs , debug=false => run normally
+
