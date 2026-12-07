@@ -1,0 +1,30 @@
+# Employee Medical Insurance Policy
+
+## 1. Insurance Coverage
+The company provides group medical insurance to all eligible full-time employees.
+
+## 2. Coverage Amount
+The standard annual insurance coverage is ₹5,00,000 per employee.
+
+## 3. Family Coverage
+Employees can include their spouse and up to two dependent children.
+
+Additional dependents require approval from HR.
+
+## 4. Hospitalization
+The insurance covers eligible hospitalization expenses subject to the insurer's terms and conditions.
+
+## 5. Emergency Medical Support
+Employees requiring emergency medical assistance should contact the HR department.
+
+## 6. Insurance Claims
+Employees must submit:
+- Hospital bills
+- Medical prescriptions
+- Discharge summary
+- Insurance claim form
+
+Claims should normally be submitted within 30 days of hospital discharge.
+
+## 7. Insurance Support
+For insurance-related questions, employees should contact the HR benefits team.

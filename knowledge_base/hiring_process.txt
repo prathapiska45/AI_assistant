@@ -1,0 +1,43 @@
+# Employee Hiring Process
+
+## 1. Eligibility
+Candidates applying for software engineering positions must have a bachelor's degree in Computer Science, Information Technology, or a related field.
+
+Candidates should have basic programming knowledge, problem-solving skills, and communication abilities.
+
+## 2. Recruitment Stages
+The recruitment process consists of five stages:
+
+1. Online Application
+2. Resume Screening
+3. Technical Assessment
+4. Technical Interview
+5. HR Interview
+
+## 3. Technical Assessment
+The technical assessment consists of:
+- Data Structures and Algorithms
+- Programming fundamentals
+- SQL queries
+- Basic problem-solving questions
+
+The assessment duration is 90 minutes.
+
+## 4. Interview Process
+The technical interview evaluates programming skills, project knowledge, database fundamentals, and problem-solving ability.
+
+The HR interview evaluates communication, teamwork, salary expectations, and availability.
+
+## 5. Offer Letter
+Selected candidates receive an offer letter through their registered email address.
+
+The candidate must accept the offer within 7 calendar days.
+
+## 6. Onboarding
+New employees must submit:
+- Government identity proof
+- Educational certificates
+- Bank account details
+- Previous employment documents, if applicable
+
+The onboarding process normally takes 3 working days.

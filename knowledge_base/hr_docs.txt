@@ -1,0 +1,29 @@
+# Human Resources Documentation
+
+## 1. Working Hours
+Standard working hours are 9:00 AM to 6:00 PM, Monday to Friday.
+
+Employees receive a one-hour lunch break.
+
+## 2. Attendance
+Employees must record attendance using the company's attendance portal.
+
+Employees arriving more than 15 minutes late must notify their reporting manager.
+
+## 3. Work From Home
+Employees can request up to 8 work-from-home days per month.
+
+Approval from the reporting manager is mandatory.
+
+## 4. Probation Period
+New employees have a probation period of 6 months.
+
+Performance reviews are conducted during the third and sixth months.
+
+## 5. Employee ID
+Every employee receives a unique employee identification number during onboarding.
+
+## 6. Salary Processing
+Monthly salaries are credited on the last working day of each month.
+
+Salary slips are available through the employee portal.

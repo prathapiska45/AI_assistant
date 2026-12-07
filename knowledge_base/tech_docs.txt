@@ -1,0 +1,40 @@
+# Technical Documentation
+
+## 1. Backend Technology
+The company's backend services primarily use Node.js and Express.js.
+
+## 2. Frontend Technology
+The frontend applications use React.js.
+
+## 3. Database
+PostgreSQL is the primary relational database.
+
+MongoDB is used for applications requiring document-oriented storage.
+
+## 4. Authentication
+The company uses JWT-based authentication.
+
+Access tokens expire after 30 minutes.
+
+Refresh tokens expire after 7 days.
+
+## 5. API Standards
+All REST APIs should use JSON for request and response payloads.
+
+API versioning should follow this format:
+
+/api/v1/users
+
+## 6. HTTP Status Codes
+- 200: Request successful
+- 201: Resource created
+- 400: Bad request
+- 401: Unauthorized
+- 403: Forbidden
+- 404: Resource not found
+- 500: Internal server error
+
+## 7. Deployment
+Applications are deployed using Docker containers.
+
+Production deployments require code review and approval from the engineering team.

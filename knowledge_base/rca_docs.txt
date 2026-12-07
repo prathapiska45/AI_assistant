@@ -1,0 +1,64 @@
+# Root Cause Analysis Documentation
+
+## Incident 1: Database Connection Failure
+
+### Problem
+The application is unable to connect to the PostgreSQL database.
+
+### Symptoms
+- Database connection timeout
+- HTTP 500 errors
+- Application requests failing
+
+### Root Cause
+The database connection pool reached its maximum configured limit.
+
+### Resolution
+1. Check active database connections.
+2. Identify long-running queries.
+3. Terminate unnecessary idle connections.
+4. Increase the connection pool if required.
+5. Restart the application if necessary.
+
+### Prevention
+Monitor database connection usage and optimize queries.
+
+---
+
+## Incident 2: API Response Time Increased
+
+### Problem
+The application's API response time increased from 200 ms to 5 seconds.
+
+### Root Cause
+An inefficient SQL query was performing a full table scan.
+
+### Resolution
+1. Analyze the SQL execution plan.
+2. Identify missing indexes.
+3. Create appropriate indexes.
+4. Optimize the query.
+5. Monitor response time after deployment.
+
+### Prevention
+Regularly review slow query logs.
+
+---
+
+## Incident 3: Login Authentication Failure
+
+### Problem
+Users are unable to log in even with correct credentials.
+
+### Root Cause
+The authentication service was using an expired JWT signing configuration.
+
+### Resolution
+1. Verify token configuration.
+2. Check token expiration settings.
+3. Update the signing configuration.
+4. Restart the authentication service.
+5. Test login functionality.
+
+### Prevention
+Monitor token expiration and configure secure key rotation.

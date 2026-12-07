@@ -1,0 +1,30 @@
+# Employee Leave Policy
+
+## 1. Annual Leave
+Every full-time employee receives 18 days of annual paid leave per calendar year.
+
+## 2. Sick Leave
+Employees receive 10 days of sick leave per year.
+
+A medical certificate is required when sick leave exceeds 2 consecutive working days.
+
+## 3. Casual Leave
+Employees receive 6 days of casual leave per year.
+
+Casual leave should normally be requested at least 2 working days in advance.
+
+## 4. Maternity Leave
+Eligible employees receive maternity leave according to applicable statutory requirements.
+
+## 5. Paternity Leave
+Eligible employees receive 10 working days of paternity leave.
+
+## 6. Leave Approval
+All leave requests must be submitted through the employee portal.
+
+The reporting manager is responsible for approving or rejecting leave requests.
+
+## 7. Leave Carry Forward
+A maximum of 5 unused annual leave days can be carried forward to the next calendar year.
+
+Unused casual leave cannot be carried forward.
