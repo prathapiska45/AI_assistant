@@ -98,4 +98,5 @@ user_query = "How many days I will get for maternity leave ?"
 test(user_query, documents, 3)
 
 #one file => one embedding is not fair
-#load_documents() => every time we restart our agent,KB will be loaded.it will take some time. 
+#load_documents() => every time we restart our agent,KB will be loaded.it will take some time.
+
